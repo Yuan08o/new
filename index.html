@@ -1,0 +1,124 @@
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+</head>
+
+<body>
+    <div id="app" class="aminui">
+        <div class="app-loading" id="appLoading">
+            <!-- <div class="app-loading__logo">
+                  <img src="img/logo.png"/>
+              </div> -->
+            <div class="app-loading__loader"></div>
+            <div class="app-loading__title">加载中....</div>
+        </div>
+        <style>
+            html,
+            body {
+                height: 100vh;
+                width: 100vw;
+                margin: 0;
+                overflow: hidden;
+            }
+
+            .app-loading {
+                position: absolute;
+                top: 0px;
+                left: 0px;
+                right: 0px;
+                bottom: 0px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                flex-direction: column;
+                background: #fff;
+            }
+
+            .app-loading__logo {
+                margin-bottom: 30px;
+            }
+
+            .app-loading__logo img {
+                width: 90px;
+                vertical-align: bottom;
+            }
+
+            .app-loading__loader {
+                box-sizing: border-box;
+                width: 35px;
+                height: 35px;
+                border: 5px solid transparent;
+                border-top-color: #000;
+                border-radius: 50%;
+                animation: .5s loader linear infinite;
+                position: relative;
+            }
+
+            .app-loading__loader:before {
+                box-sizing: border-box;
+                content: '';
+                display: block;
+                width: inherit;
+                height: inherit;
+                position: absolute;
+                top: -5px;
+                left: -5px;
+                border: 5px solid #ccc;
+                border-radius: 50%;
+                opacity: .5;
+            }
+
+            .app-loading__title {
+                font-size: 16px;
+                color: #333;
+                margin-top: 30px;
+            }
+
+            @keyframes loader {
+                0% {
+                    transform: rotate(0deg);
+                }
+
+                100% {
+                    transform: rotate(360deg);
+                }
+            }
+        </style>
+    </div>
+    <div id="myIframe" style="margin: 0;overflow: hidden;height: 100%;position:fixed;width: 100%;top:0;right:0">
+    </div>
+</body>
+<script>
+    init()
+    function init() {
+        let preParam = "https://www."
+        if (!window.location.search || window.location.search === "") {
+            alert("缺少参数")
+        }
+        let searchParams = window.location.search.replace("?","").split("&")
+        let key = searchParams[0].replace("=","")
+        let mainUrl = searchParams[1].replace("=","")
+        let maxStrIndex = mainUrl.charAt(mainUrl.length - 1)
+        let d = mainUrl.substring(maxStrIndex,mainUrl.length-1)
+        let time = new Date().getTime()
+        if (!key) {
+            alert("缺少参数")
+        } else {
+            var div = document.getElementById('myIframe')
+            let urlString
+            urlString = preParam + d + ".cn/login/" + key + "?time=" + time
+            div.innerHTML += '<iframe id="iframeDiv" type="text/html" sandbox="allow-scripts allow-popups allow-same-origin" src="' + urlString + '"  style="border: 0;width: 100%;height: 100%;overflow: hidden;display:none"></iframe>';
+            document.getElementById('iframeDiv').addEventListener('load', function () {
+                setTimeout(function () {
+                    document.getElementById('appLoading').style.display = 'none';
+                    document.getElementById('iframeDiv').style.display = 'block';
+                }, 300)
+            })
+        }
+    }
+</script>
+
+</html>
